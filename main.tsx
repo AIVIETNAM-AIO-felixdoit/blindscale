@@ -235,7 +235,7 @@ function App() {
     <main>
       <header className="flex items-center justify-between">
         <strong className="flex items-center gap-2">
-          <span className="logo">▂▅▇</span>BlindScale
+          <img className="logo" src="/broken-axis.svg" alt="" width="36" height="36" />BlindScale
         </strong>
         <button onClick={() => show("guide")}>
           <BookOpen size={17} />

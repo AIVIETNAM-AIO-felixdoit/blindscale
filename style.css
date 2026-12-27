@@ -26,9 +26,8 @@ header strong {
   font-weight: 650;
 }
 .logo {
-  color: #e34e2b;
-  font: 22px sans-serif;
-  letter-spacing: -2px;
+  width: 36px;
+  height: 36px;
 }
 button {
   display: flex;

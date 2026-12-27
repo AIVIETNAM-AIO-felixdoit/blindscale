@@ -1,6 +1,6 @@
 ![BlindScale. Two red bars above a frosted glass baseline](docs/cover.png)
 
-# BlindScale
+# <img src="public/broken-axis.svg" width="36" alt=""> BlindScale
 
 **Students can move the baseline of a bar chart and see why a five percent increase can look like a doubling.**
 
