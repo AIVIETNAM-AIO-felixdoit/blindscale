@@ -9,13 +9,13 @@ try {
   for (const t of JSON.parse(readFileSync("benchmark-data/ground-truth.json"))
     .charts) {
     await p
-      .locator("input[type=file]")
+      .locator("[role=dialog] input[type=file]")
       .setInputFiles("benchmark-data/" + t.image);
     await p
       .getByRole("button", { name: "Choose image", disabled: false })
       .waitFor();
     const [v, z] = await p
-      .locator("label input")
+      .locator("[role=dialog] label input")
       .evaluateAll((ns) => ns.map((n) => n.value));
     const expected = t.bars.map((x) => x.value);
     const got = v.split(", ").map(Number);

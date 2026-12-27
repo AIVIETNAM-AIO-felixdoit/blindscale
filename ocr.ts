@@ -162,7 +162,27 @@ export async function scan(file: File, update: (s: string) => void) {
         // The fallback is best effort; keep the first pass result.
       }
     }
-    return { words, fit: calibrate(shape, words), shape };
+    const lines =
+      data.blocks?.flatMap((b) => b.paragraphs.flatMap((p) => p.lines)) ?? [];
+    const title =
+      lines
+        .find(
+          (l) =>
+            l.bbox.y0 < canvas.height * 0.32 &&
+            /[a-z]{2}/i.test(l.text) &&
+            /%|double/i.test(l.text),
+        )
+        ?.text.trim() || "";
+    const years = words
+      .filter(
+        (w) =>
+          w.n >= 1000 &&
+          w.n <= 9999 &&
+          Number.isInteger(w.n) &&
+          w.y > (shape?.foot ?? (canvas.height / scale) * 0.72),
+      )
+      .map((w) => w.n);
+    return { words, fit: calibrate(shape, words), shape, title, years };
   } finally {
     bitmap?.close();
     await worker.terminate();

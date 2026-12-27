@@ -15,12 +15,12 @@ try {
   await p.screenshot({ path: "docs/compare.png", fullPage: true });
   await p.locator(".plot svg").first().screenshot({ path: "docs/example.png" });
   await p.getByText("Analyze a chart").click();
-  await p.locator("input[type=file]").setInputFiles("docs/example.png");
+  await p.locator("[role=dialog] input[type=file]").setInputFiles("docs/example.png");
   await p
     .getByRole("button", { name: "Choose image", disabled: false })
     .waitFor();
   console.log(await p.getByRole("status").innerText());
-  const fields = p.locator("label input");
+  const fields = p.locator("[role=dialog] label input");
   console.log(await fields.evaluateAll((es) => es.map((e) => e.value)));
   await p.screenshot({ path: "docs/read.png" });
   await fields.first().fill("100,102,101,103,105");

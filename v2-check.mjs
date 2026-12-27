@@ -17,11 +17,11 @@ try {
   await p.screenshot({ path: "submission/06-lab.png" });
   await p.getByText("Analyze a chart").click();
   const upload = async (file) => {
-    await p.locator("input[type=file]").setInputFiles(file);
+    await p.locator("[role=dialog] input[type=file]").setInputFiles(file);
     await p
       .getByRole("button", { name: "Choose image", disabled: false })
       .waitFor();
-    return p.locator("label input").evaluateAll((ns) => ns.map((n) => n.value));
+    return p.locator("[role=dialog] label input").evaluateAll((ns) => ns.map((n) => n.value));
   };
   const original = await upload("docs/example.png");
   assert.deepEqual(original, ["100, 102, 101, 103, 105", "95"]);

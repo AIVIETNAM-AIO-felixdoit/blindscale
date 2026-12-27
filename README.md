@@ -11,6 +11,16 @@
 - [See the raw benchmark results](docs/results.json)
 - Built during [ForgeHacks December 2026](https://forgehacks-december-2026.devpost.com/) · AI + Education · solo
 
+## Try a 30-second investigation
+
+Open [BlindScale](https://blindscale.vercel.app) and choose **Investigate**. The illustrative headline claims ridership jumped 100%. The plotted values move from 100 to 105. A baseline of 95 makes the visible height double. The middle gap spans four years, yet each pair is spaced equally.
+
+Press **Reconstruct reality**. Restoring the earlier observation of 120 changes the full-period result to a 12.5% decline. The two windows answer different questions. The tool can only compare observations you supply.
+
+![Reconstructed timeline with proportional spacing](docs/investigate.png)
+
+Try **Pie charts** next. Half the example circle is orange, but its label says 30%. Change the three inputs or upload a clean, solid pie on white. Select **Download PDF** in either tool to keep a figure with the checks behind it.
+
 ## Did ridership double?
 
 In the sample dataset, Monday has 100,000 passengers and Friday has 105,000. Put the bottom of the graph at 95,000 and Friday's bar is twice as tall. The labels are correct. The difference comes from how much of each bar we can see.
@@ -54,6 +64,13 @@ Tesseract.js runs its English LSTM model in a local browser worker. Vite copies 
 
 For initial value A, final value B and baseline Z, the relative change is (B − A) / A. The visible bar length changes by (B − A) / (A − Z). The scale factor A / (A − Z) describes sensitivity to a change. It cannot establish a chart maker's intent.
 
+## How the other checks work
+
+- A conservative English parser compares one relative-change claim with the selected endpoints. Verify the measure and period. Comparative claims such as "300% faster" need a separate reference and stay unverified.
+- The timeline compares pixel spacing per year across intervals. A spread above 10% is flagged. The form uses equal spacing if bar centers are unavailable. Use strictly increasing four-digit years.
+- The pie detector checks the circular outline and samples colors at five radii. The angular shares are compared with percentages entered by the reader. Use one flat, unobstructed pie on white. Avoid gradients, exploded slices and legends inside the plot.
+- PDF reports are assembled in the browser. Use English text for the PDF. The embedded font supports a limited character set.
+
 ## Run locally
 
 Use Node 22.18 or later and npm.
@@ -73,11 +90,12 @@ node verify.mjs
 node benchmark.mjs
 node evaluate.mjs
 node v2-check.mjs
+node v3-check.mjs
 ```
 
 ## Evidence and limits
 
-Three math tests cover the opening example, invalid baselines and 20,000 comparisons. Nine additional tests exercise image geometry, tick recognition and calibration. The browser check covers image review, resetting the scale, downloading a report and mobile width.
+The 27 automated tests include four checks of claim parsing, time intervals, selected windows and percentage gaps, plus eleven pie geometry tests. Three math tests cover the opening example, invalid baselines and 20,000 comparisons. Nine additional tests exercise image geometry, tick recognition and calibration. The browser check covers image review, resetting the scale, downloading a report and mobile width.
 
 On the same 12 synthetic charts without printed values, the first version recovered all bars and the correct baseline on 10. Version 2 did so on 12. Across 70 recovered values, the mean absolute error was 0.114% of the full axis range. The largest error was 0.250%. The number of charts with every value exactly right was 0.
 

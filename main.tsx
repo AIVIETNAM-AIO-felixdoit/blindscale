@@ -18,6 +18,9 @@ import "@fontsource-variable/source-serif-4/index.css";
 import "./style.css";
 import { measure } from "./scale.mjs";
 import { scan } from "./ocr";
+import { Investigation, type Source } from "./Investigation";
+import PieLab from "./PieLab";
+import "./cases.css";
 const cases = [
   {
     title: "Weekly ridership",
@@ -109,6 +112,10 @@ function Plot({
   );
 }
 function App() {
+  const [mode, tab] = useState("Bar charts");
+  const [draft, setDraft] = useState({ title: "", years: "" });
+  const [source, setSource] = useState<Source | null>(null);
+  const [revision, refresh] = useState(0);
   const [d, set] = useState(cases[0]),
     [z, base] = useState(95),
     [modal, show] = useState(""),
@@ -148,15 +155,17 @@ function App() {
       report("Choose a PNG, JPEG or WebP under 12 MB.");
       return;
     }
-    if (img) URL.revokeObjectURL(img);
+    if (img && source?.image !== img) URL.revokeObjectURL(img);
     image(URL.createObjectURL(f));
+    setDraft({ title: "", years: "" });
     trace(undefined);
     edit("");
     lower("0");
     working(true);
     report("Loading OCR");
     try {
-      const { words, fit, shape } = await scan(f, report);
+      const { words, fit, shape, title, years } = await scan(f, report);
+      setDraft({ title, years: years.join(", ") });
       trace(shape);
       if (fit) {
         edit(fit.numbers.join(", "));
@@ -235,119 +244,160 @@ function App() {
     <main>
       <header className="flex items-center justify-between">
         <strong className="flex items-center gap-2">
-          <img className="logo" src="/broken-axis.svg" alt="" width="36" height="36" />BlindScale
+          <img
+            className="logo"
+            src="/broken-axis.svg"
+            alt=""
+            width="36"
+            height="36"
+          />
+          BlindScale
         </strong>
-        <button onClick={() => show("guide")}>
+        <button
+          onClick={() => show(mode === "Bar charts" ? "guide" : "methods")}
+        >
           <BookOpen size={17} />
           How it works
         </button>
       </header>
-      <section className="intro flex flex-wrap justify-between items-end gap-5">
-        <div>
-          <small>CHART INSPECTOR</small>
-          <h1>
-            Does the scale <em>mislead?</em>
-          </h1>
-          <p>Compare what the bars suggest with what the numbers say.</p>
-        </div>
-        <button className="solid" onClick={() => show("upload")}>
-          <Upload size={18} />
-          Analyze a chart
-        </button>
-      </section>
-      <nav className="flex flex-wrap gap-2 items-center">
-        <button className="solid" onClick={() => show("lesson")}>
-          Take the quiz
-        </button>
-        <span>Try an example</span>
-        {cases.map((t) => (
-          <button
-            key={t.title}
-            className={d === t ? "chosen" : ""}
-            onClick={() => select(t)}
-          >
-            {t.title}
+      <div className="modes" role="group" aria-label="Tools">
+        {["Bar charts", "Investigate", "Pie charts"].map((t) => (
+          <button key={t} aria-pressed={mode === t} onClick={() => tab(t)}>
+            {t}
           </button>
         ))}
-      </nav>
-      <article>
-        <div className="heading flex justify-between items-center">
+      </div>
+      <div hidden={mode !== "Bar charts"}>
+        <section className="intro flex flex-wrap justify-between items-end gap-5">
           <div>
-            <h2>{d.title}</h2>
+            <small>CHART INSPECTOR</small>
+            <h1>
+              Does the scale <em>mislead?</em>
+            </h1>
+            <p>Compare what the bars suggest with what the numbers say.</p>
+          </div>
+          <button className="solid" onClick={() => show("upload")}>
+            <Upload size={18} />
+            Analyze a chart
+          </button>
+        </section>
+        <nav className="flex flex-wrap gap-2 items-center">
+          <button className="solid" onClick={() => show("lesson")}>
+            Take the quiz
+          </button>
+          <span>Try an example</span>
+          {cases.map((t) => (
+            <button
+              key={t.title}
+              className={d === t ? "chosen" : ""}
+              onClick={() => select(t)}
+            >
+              {t.title}
+            </button>
+          ))}
+        </nav>
+        <article>
+          <div className="heading flex justify-between items-center">
+            <div>
+              <h2>{d.title}</h2>
+              <p>
+                {d.unit} ·{" "}
+                {cases.includes(d) ? "Illustrative data" : "User confirmed"}
+              </p>
+            </div>
+            <button onClick={save}>
+              <Download size={17} />
+              Report
+            </button>
+          </div>
+          <div className="grid md:grid-cols-2">
+            {[false, true].map((clean) => (
+              <div
+                key={String(clean)}
+                className={"plot " + (clean ? "clean" : "")}
+              >
+                <div className="flex justify-between items-center">
+                  <b>{clean ? "Zero baseline" : "Selected baseline"}</b>
+                  <strong>{pct(clean ? m.actual : m.visible)}</strong>
+                </div>
+                <p>
+                  {clean ? "Change in value" : "Change in bar height"} ·{" "}
+                  {d.labels[0]} to {d.labels.at(-1)}
+                </p>
+                <Plot {...d} clean={clean} z={clean ? 0 : z} />
+              </div>
+            ))}
+          </div>
+          <div className="control flex items-center gap-4">
+            <label htmlFor="slider">
+              Axis starts at <b>{fmt(z)}</b>
+            </label>
+            <input
+              id="slider"
+              type="range"
+              min="0"
+              max={Math.max(min * 0.99, d.base)}
+              step="any"
+              value={z}
+              onChange={(e) => base(+Number(e.target.value).toPrecision(12))}
+            />
+            <button onClick={() => base(d.base)}>
+              <RotateCcw size={15} />
+              Reset
+            </button>
+          </div>
+        </article>
+        <aside className="flex gap-6 items-center">
+          <strong>{fmt(m.factor)}×</strong>
+          <div>
+            <h3>
+              {z === 0
+                ? "The scale starts at zero"
+                : a === b
+                  ? "The endpoints are equal"
+                  : "The baseline amplifies the change"}
+            </h3>
             <p>
-              {d.unit} ·{" "}
-              {cases.includes(d) ? "Illustrative data" : "User confirmed"}
+              At {fmt(z)}, the first bar is {fmt(a - z)} units tall. A change of{" "}
+              {fmt(b - a)} units shifts its height by {pct(m.visible)}, while
+              the value changes by {pct(m.actual)}.
             </p>
           </div>
-          <button onClick={save}>
-            <Download size={17} />
-            Report
+          <button onClick={() => show("guide")} aria-label="Show formula">
+            <ArrowUpRight />
           </button>
-        </div>
-        <div className="grid md:grid-cols-2">
-          {[false, true].map((clean) => (
-            <div
-              key={String(clean)}
-              className={"plot " + (clean ? "clean" : "")}
-            >
-              <div className="flex justify-between items-center">
-                <b>{clean ? "Zero baseline" : "Selected baseline"}</b>
-                <strong>{pct(clean ? m.actual : m.visible)}</strong>
-              </div>
-              <p>
-                {clean ? "Change in value" : "Change in bar height"} ·{" "}
-                {d.labels[0]} to {d.labels.at(-1)}
-              </p>
-              <Plot {...d} clean={clean} z={clean ? 0 : z} />
-            </div>
-          ))}
-        </div>
-        <div className="control flex items-center gap-4">
-          <label htmlFor="slider">
-            Axis starts at <b>{fmt(z)}</b>
-          </label>
-          <input
-            id="slider"
-            type="range"
-            min="0"
-            max={Math.max(min * 0.99, d.base)}
-            step="any"
-            value={z}
-            onChange={(e) => base(+Number(e.target.value).toPrecision(12))}
-          />
-          <button onClick={() => base(d.base)}>
-            <RotateCcw size={15} />
-            Reset
+        </aside>
+        <Lab
+          key={d.values.join(",")}
+          values={d.values}
+          labels={d.labels}
+          base={z}
+          change={base}
+        />
+      </div>
+      <div hidden={mode !== "Investigate"}>
+        {source && (
+          <button
+            className="mt-4"
+            onClick={() => {
+              if (source.image && source.image !== img)
+                URL.revokeObjectURL(source.image);
+              setSource(null);
+              refresh((n) => n + 1);
+            }}
+          >
+            Open the ridership case
           </button>
-        </div>
-      </article>
-      <aside className="flex gap-6 items-center">
-        <strong>{fmt(m.factor)}×</strong>
-        <div>
-          <h3>
-            {z === 0
-              ? "The scale starts at zero"
-              : a === b
-                ? "The endpoints are equal"
-                : "The baseline amplifies the change"}
-          </h3>
-          <p>
-            At {fmt(z)}, the first bar is {fmt(a - z)} units tall. A change of{" "}
-            {fmt(b - a)} units shifts its height by {pct(m.visible)}, while the
-            value changes by {pct(m.actual)}.
-          </p>
-        </div>
-        <button onClick={() => show("guide")} aria-label="Show formula">
-          <ArrowUpRight />
-        </button>
-      </aside>
-      <Lab
-        key={d.values.join(",")}
-        values={d.values}
-        labels={d.labels}
-        base={z}
-        change={base}
-      />
+        )}
+        <Investigation
+          key={revision}
+          source={source}
+          upload={() => show("upload")}
+        />
+      </div>
+      <div hidden={mode !== "Pie charts"}>
+        <PieLab />
+      </div>
       <footer>
         BlindScale · Data literacy lab{" "}
         <span>Image analysis runs in your browser</span>
@@ -373,6 +423,42 @@ function App() {
             </button>
             {modal === "lesson" ? (
               <Lesson />
+            ) : modal === "methods" ? (
+              mode === "Pie charts" ? (
+                <>
+                  <h2>Check a slice</h2>
+                  <p>
+                    Crop one solid pie against white. Keep the legend handy and
+                    remove text inside the circle. The detector checks the
+                    outline, then samples colors around five rings.
+                  </p>
+                  <p>
+                    Enter the printed share for each color. Half a circle takes
+                    180° of 360°, or 50%. A 30% label leaves a 20 percentage
+                    point gap. The second pie draws the shares you enter.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h2>Investigate a claim</h2>
+                  <p>
+                    Upload a vertical bar chart, check the values, then select
+                    Investigate headline &amp; timing. Verify the English
+                    headline and years or type them manually. Only simple
+                    relative changes are compared.
+                  </p>
+                  <p>
+                    Include earlier or later values if you have them. Use Show
+                    from and Through to reproduce the published window.
+                    Reconstruct reality restores all the supplied data, a zero
+                    baseline and proportional year spacing.
+                  </p>
+                  <p>
+                    Try the sample challenge. Make a 5% increase look like 100%
+                    by changing just the baseline. Then check the full period.
+                  </p>
+                </>
+              )
             ) : modal === "guide" ? (
               <>
                 <h2>Read the baseline</h2>
@@ -459,17 +545,41 @@ function App() {
                 <button
                   className="solid"
                   disabled={!ok || busy}
-                  onClick={() =>
+                  onClick={() => {
+                    tab("Bar charts");
                     select({
                       title: "Your chart",
                       labels: nums.map((_, i) => String.fromCharCode(65 + i)),
                       unit: "Source units",
                       values: nums,
                       base: +floor,
-                    })
-                  }
+                    });
+                  }}
                 >
                   Confirm and compare <ArrowRight size={18} />
+                </button>
+                <button
+                  disabled={!ok || busy}
+                  onClick={() => {
+                    if (source?.image && source.image !== img)
+                      URL.revokeObjectURL(source.image);
+                    setSource({
+                      values: nums,
+                      base: +floor,
+                      years: draft.years,
+                      title: draft.title,
+                      positions:
+                        shape?.best.length === nums.length
+                          ? shape.best.map((b) => (b.x + b.end) / 2)
+                          : undefined,
+                      image: img,
+                    });
+                    refresh((n) => n + 1);
+                    tab("Investigate");
+                    show("");
+                  }}
+                >
+                  Investigate headline &amp; timing <ArrowRight size={16} />
                 </button>
               </>
             )}
