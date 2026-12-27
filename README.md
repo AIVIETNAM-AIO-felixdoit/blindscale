@@ -9,6 +9,7 @@
 [![React](https://img.shields.io/badge/React-19-143b34?logo=react)](https://react.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-7-31567c?logo=typescript)](https://www.typescriptlang.org/) [![OCR](https://img.shields.io/badge/Tesseract.js-local-eb5734)](https://github.com/naptha/tesseract.js) [![Tests](https://img.shields.io/badge/benchmark-12_charts-116353)](docs/results.json)
 
 - [Open BlindScale](https://blindscale.vercel.app)
+- [Watch the demo on YouTube](https://youtu.be/A9l6MADljTo)
 - [Download the sample chart](docs/example.png)
 - [See the raw benchmark results](docs/results.json)
 - Built during [ForgeHacks December 2026](https://forgehacks-december-2026.devpost.com/) · AI + Education · solo
