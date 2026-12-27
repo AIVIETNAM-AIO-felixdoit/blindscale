@@ -259,3 +259,68 @@ footer {
     transition: none !important;
   }
 }
+.evidence svg {
+  max-height: 250px;
+  width: 100%;
+  margin: 14px auto;
+  background: white;
+}
+.evidence rect {
+  cursor: pointer;
+}
+.evidence button {
+  padding: 6px 9px;
+  border: 1px solid #d7dbd5;
+  font-size: 13px;
+}
+.evidence button[aria-pressed="true"] {
+  background: #153f35;
+  color: white;
+}
+.trace {
+  font-size: 13px;
+  margin-top: 8px;
+  color: #13594c;
+}
+.lab {
+  margin-top: 16px;
+  border: 1px solid #d2d5ca;
+  border-radius: 12px;
+  background: #fffefa;
+}
+.lab > button {
+  font-size: 16px;
+  padding: 18px;
+  text-align: left;
+}
+.exercise {
+  padding: 8px 20px 20px;
+}
+.exercise .solid {
+  padding: 9px 12px;
+}
+.exercise table {
+  margin-top: 12px;
+  width: 100%;
+  text-align: right;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.exercise :is(td, th) {
+  padding: 10px 4px;
+  border-bottom: 1px solid #d2d5ca;
+}
+.exercise tr > :first-child {
+  text-align: left;
+}
+.exercise td:last-child {
+  color: #ae3821;
+}
+@media (max-width: 500px) {
+  .overlay section {
+    padding: 17px;
+  }
+  .exercise table {
+    font-size: 12px;
+  }
+}

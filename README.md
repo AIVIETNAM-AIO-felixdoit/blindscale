@@ -30,6 +30,12 @@ BlindScale gives a student or teacher a way to test that impression before trust
 5. Confirm, open How it works, and download a text report.
 6. Try the quiz with a classmate and compare your answers.
 
+## Make a five percent increase look like twenty-five
+
+Open **Baseline lab** and solve the first question. Then select the 5× challenge. Try a baseline of 80. The first visible bar is now only 20 units high and the extra five units represent a quarter of its height. The interval table shows why the same baseline affects each adjacent pair differently. Download the report to keep every calculation.
+
+For a chart you upload, select a letter under the source image. The highlighted column and pixel height let you check the estimate against the original. If a digit is missing from the initial OCR pass, the app isolates tick labels along the vertical axis and retries numeric recognition on the cropped regions.
+
 ## What the model does
 
 ```mermaid
@@ -50,7 +56,7 @@ For initial value A, final value B and baseline Z, the relative change is (B −
 
 ## Run locally
 
-Use Node 22.12 or later and npm.
+Use Node 22.18 or later and npm.
 
 ```sh
 npm ci
@@ -66,18 +72,21 @@ For browser checks, leave the preview running and use a second terminal with Mic
 node verify.mjs
 node benchmark.mjs
 node evaluate.mjs
+node v2-check.mjs
 ```
 
 ## Evidence and limits
 
-The three unit tests cover the opening example, invalid baselines and 20,000 comparisons. The browser check covers image review, resetting the scale, downloading a report and mobile width.
+Three math tests cover the opening example, invalid baselines and 20,000 comparisons. Nine additional tests exercise image geometry, tick recognition and calibration. The browser check covers image review, resetting the scale, downloading a report and mobile width.
 
-On 12 generated charts without printed bar values, 10 yielded the expected number of bars and a correct zero baseline. Across those 58 bars, mean absolute error was 0.161% of the full axis range and the largest error was 1.10%. No chart matched every value exactly. Charts 01 and 05 failed to return the full series. The figures exclude those failures from the numerical error calculation. These are synthetic fixtures with a common layout, not a measure of accuracy on arbitrary screenshots.
+On the same 12 synthetic charts without printed values, the first version recovered all bars and the correct baseline on 10. Version 2 did so on 12. Across 70 recovered values, the mean absolute error was 0.114% of the full axis range. The largest error was 0.250%. The number of charts with every value exactly right was 0.
+
+A separate test used four nonzero baselines (95, 40, 2 and 1,500). In 4 of 4 cases, the app recovered the exact baseline and all five values within 1.5% of the axis range. Both sets are synthetic and share design assumptions. Photographs and more complex charts need separate evaluation. [View the cropped-axis results](docs/cropped.json).
 
 Use 2–8 positive values on a linear vertical bar chart. Cropped axes need visible ticks. Avoid stacked, grouped, negative or logarithmic charts. Printed years, decorative text and low contrast can confuse OCR. Always check the proposed numbers.
 
 ## What's next
 
-1. Add an overlay linking each estimate to the source pixels.
-2. Evaluate nonzero baselines and varied layouts on a teacher-reviewed collection.
+1. Let a student adjust a detected bar boundary by hand.
+2. Evaluate real screenshots on a teacher-reviewed collection.
 3. Test whether students retain the skill a week after the quiz.

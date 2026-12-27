@@ -1,4 +1,6 @@
-﻿import Lesson from "./Lesson";
+import { Evidence, Lab } from "./Evidence";
+import type { geometry } from "./geometry";
+import Lesson from "./Lesson";
 import React, { useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -115,6 +117,7 @@ function App() {
     [floor, lower] = useState("0"),
     [status, report] = useState(""),
     [busy, working] = useState(false);
+  const [shape, trace] = useState<ReturnType<typeof geometry>>();
   const pick = useRef<HTMLInputElement>(null);
   const a = d.values[0],
     b = d.values.at(-1)!,
@@ -147,12 +150,14 @@ function App() {
     }
     if (img) URL.revokeObjectURL(img);
     image(URL.createObjectURL(f));
+    trace(undefined);
     edit("");
     lower("0");
     working(true);
     report("Loading OCR");
     try {
-      const { words, fit } = await scan(f, report);
+      const { words, fit, shape } = await scan(f, report);
+      trace(shape);
       if (fit) {
         edit(fit.numbers.join(", "));
         lower(String(fit.base));
@@ -202,7 +207,22 @@ function App() {
             pct(m.visible) +
             "\nHeight sensitivity " +
             fmt(m.factor) +
-            "x\nCompare with a zero baseline. Verify all source labels.",
+            "x\nCompare with a zero baseline. Verify all source labels.\n\nInterval | Value change | Height change\n" +
+            d.values
+              .slice(1)
+              .map((n, i) => {
+                const row = measure(d.values[i], n, z);
+                return (
+                  d.labels[i] +
+                  " to " +
+                  d.labels[i + 1] +
+                  " | " +
+                  pct(row.actual) +
+                  " | " +
+                  pct(row.visible)
+                );
+              })
+              .join("\n"),
         ],
         { type: "text/plain" },
       ),
@@ -321,6 +341,13 @@ function App() {
           <ArrowUpRight />
         </button>
       </aside>
+      <Lab
+        key={d.values.join(",")}
+        values={d.values}
+        labels={d.labels}
+        base={z}
+        change={base}
+      />
       <footer>
         BlindScale · Data literacy lab{" "}
         <span>Image analysis runs in your browser</span>
@@ -402,7 +429,9 @@ function App() {
                   <ScanLine size={18} />
                   Choose image
                 </button>
-                {img && <img src={img} alt="Original chart" />}
+                {img && (
+                  <Evidence key={img} image={img} shape={shape} values={nums} />
+                )}
                 <p role="status">{status}</p>
                 <label>
                   Values from left to right (2–8 positive numbers)
