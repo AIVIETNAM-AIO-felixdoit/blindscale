@@ -4,6 +4,8 @@
 
 **Students can move the baseline of a bar chart and see why a five percent increase can look like a doubling.**
 
+![The axis moves from 95 to zero. Apparent growth falls from 100% to the actual 5%.](docs/demo.gif)
+
 [![React](https://img.shields.io/badge/React-19-143b34?logo=react)](https://react.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-7-31567c?logo=typescript)](https://www.typescriptlang.org/) [![OCR](https://img.shields.io/badge/Tesseract.js-local-eb5734)](https://github.com/naptha/tesseract.js) [![Tests](https://img.shields.io/badge/benchmark-12_charts-116353)](docs/results.json)
 
 - [Open BlindScale](https://blindscale.vercel.app)
@@ -93,11 +95,24 @@ node v2-check.mjs
 node v3-check.mjs
 ```
 
-## Evidence and limits
+## Results
+
+| Method | Correct bar count and baseline | All bars within tolerance |
+|---|---:|---:|
+| Single OCR pass + geometry | 10/12 | 10/12 |
+| BlindScale with targeted OCR retries | 12/12 | 12/12 |
+
+Both runs used the same 12 synthetic bar charts, the same Tesseract model and the same geometry and calibration code. All charts start at zero and omit printed bar values. A chart passes if the baseline and bar count are correct and every value is within 1.5% of the axis range.
+
+On chart 01 the first pass found only the tick labeled 10. One tick cannot establish a scale. Reading the axis labels individually recovered six ticks and all eight bars. The largest error on that chart was 0.016 on a scale from 0 to 10.
+
+Run `npm run benchmark` after `npm ci` with Node 22.18+ and Microsoft Edge installed. [See the comparison code](compare.mjs) and [per-chart results](docs/comparison.json).
+
+Across the 70 values estimated by BlindScale, mean absolute error was 0.114% of the axis range and maximum error was 0.250%. All 12 charts had at least one rounding or measurement error. This small development set measures the contribution of the retry step. It does not establish accuracy on real-world charts or learning outcomes.
+
+### Other checks and limits
 
 The 27 automated tests include four checks of claim parsing, time intervals, selected windows and percentage gaps, plus eleven pie geometry tests. Three math tests cover the opening example, invalid baselines and 20,000 comparisons. Nine additional tests exercise image geometry, tick recognition and calibration. The browser check covers image review, resetting the scale, downloading a report and mobile width.
-
-On the same 12 synthetic charts without printed values, the first version recovered all bars and the correct baseline on 10. Version 2 did so on 12. Across 70 recovered values, the mean absolute error was 0.114% of the full axis range. The largest error was 0.250%. The number of charts with every value exactly right was 0.
 
 A separate test used four nonzero baselines (95, 40, 2 and 1,500). In 4 of 4 cases, the app recovered the exact baseline and all five values within 1.5% of the axis range. Both sets are synthetic and share design assumptions. Photographs and more complex charts need separate evaluation. [View the cropped-axis results](docs/cropped.json).
 

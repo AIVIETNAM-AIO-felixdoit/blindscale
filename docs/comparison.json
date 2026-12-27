@@ -1,0 +1,759 @@
+{
+  "seed": 20240611,
+  "results": [
+    {
+      "id": "chart-01",
+      "expected": [
+        2,
+        1.4,
+        5.8,
+        3.9,
+        3.8,
+        8.2,
+        2.5,
+        8.2
+      ],
+      "axis": {
+        "min": 0,
+        "max": 10,
+        "step": 2,
+        "unit": "",
+        "ticks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      },
+      "single": null,
+      "full": {
+        "numbers": [
+          2,
+          1.395,
+          5.789,
+          3.895,
+          3.789,
+          8.184,
+          2.5,
+          8.184
+        ],
+        "base": 0,
+        "method": "Estimated from 8 bar heights and 6 axis ticks"
+      },
+      "initialTicks": [
+        10
+      ],
+      "singleScore": {
+        "complete": false,
+        "withinTolerance": false
+      },
+      "fullScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0016000000000000014
+      }
+    },
+    {
+      "id": "chart-02",
+      "expected": [
+        73.5,
+        28.7,
+        45.6,
+        78.8,
+        84,
+        61.7,
+        88.5
+      ],
+      "axis": {
+        "min": 0,
+        "max": 100,
+        "step": 20,
+        "unit": "%",
+        "ticks": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100
+        ]
+      },
+      "single": {
+        "numbers": [
+          73.42,
+          28.68,
+          45.53,
+          78.68,
+          83.95,
+          61.58,
+          88.42
+        ],
+        "base": 0,
+        "method": "Estimated from 7 bar heights and 5 axis ticks"
+      },
+      "full": {
+        "numbers": [
+          73.42,
+          28.68,
+          45.53,
+          78.68,
+          83.95,
+          61.58,
+          88.42
+        ],
+        "base": 0,
+        "method": "Estimated from 7 bar heights and 6 axis ticks"
+      },
+      "initialTicks": [
+        100,
+        60,
+        40,
+        20,
+        80
+      ],
+      "singleScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0012000000000000454
+      },
+      "fullScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0012000000000000454
+      }
+    },
+    {
+      "id": "chart-03",
+      "expected": [
+        8.4,
+        44,
+        14.1,
+        22.9,
+        20.8
+      ],
+      "axis": {
+        "min": 0,
+        "max": 50,
+        "step": 10,
+        "unit": "",
+        "ticks": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      "single": {
+        "numbers": [
+          8.289,
+          43.95,
+          14.08,
+          22.89,
+          20.79
+        ],
+        "base": 0,
+        "method": "Estimated from 5 bar heights and 5 axis ticks"
+      },
+      "full": {
+        "numbers": [
+          8.288,
+          43.94,
+          14.08,
+          22.89,
+          20.79
+        ],
+        "base": 0,
+        "method": "Estimated from 5 bar heights and 6 axis ticks"
+      },
+      "initialTicks": [
+        50,
+        40,
+        30,
+        20,
+        10
+      ],
+      "singleScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.002220000000000013
+      },
+      "fullScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.002240000000000002
+      }
+    },
+    {
+      "id": "chart-04",
+      "expected": [
+        354,
+        769,
+        500,
+        447,
+        199,
+        140,
+        860,
+        397
+      ],
+      "axis": {
+        "min": 0,
+        "max": 1000,
+        "step": 200,
+        "unit": "",
+        "ticks": [
+          0,
+          200,
+          400,
+          600,
+          800,
+          1000
+        ]
+      },
+      "single": {
+        "numbers": [
+          352.6,
+          768.4,
+          500,
+          444.7,
+          197.4,
+          139.5,
+          857.9,
+          394.7
+        ],
+        "base": 0,
+        "method": "Estimated from 8 bar heights and 5 axis ticks"
+      },
+      "full": {
+        "numbers": [
+          352.6,
+          768.4,
+          500,
+          444.7,
+          197.4,
+          139.5,
+          857.9,
+          394.7
+        ],
+        "base": 0,
+        "method": "Estimated from 8 bar heights and 6 axis ticks"
+      },
+      "initialTicks": [
+        1000,
+        600,
+        400,
+        200,
+        800
+      ],
+      "singleScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0023000000000000112
+      },
+      "fullScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0023000000000000112
+      }
+    },
+    {
+      "id": "chart-05",
+      "expected": [
+        1.2,
+        1.6,
+        0.8,
+        3.7
+      ],
+      "axis": {
+        "min": 0,
+        "max": 5,
+        "step": 1,
+        "unit": "",
+        "ticks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "single": null,
+      "full": {
+        "numbers": [
+          1.197,
+          1.592,
+          0.7895,
+          3.697
+        ],
+        "base": 0,
+        "method": "Estimated from 4 bar heights and 5 axis ticks"
+      },
+      "initialTicks": [],
+      "singleScore": {
+        "complete": false,
+        "withinTolerance": false
+      },
+      "fullScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.002100000000000013
+      }
+    },
+    {
+      "id": "chart-06",
+      "expected": [
+        60,
+        63,
+        97,
+        215,
+        232
+      ],
+      "axis": {
+        "min": 0,
+        "max": 250,
+        "step": 50,
+        "unit": "",
+        "ticks": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      "single": {
+        "numbers": [
+          59.87,
+          62.5,
+          96.71,
+          214.5,
+          231.6
+        ],
+        "base": 0,
+        "method": "Estimated from 5 bar heights and 5 axis ticks"
+      },
+      "full": {
+        "numbers": [
+          59.87,
+          62.51,
+          96.72,
+          214.5,
+          231.6
+        ],
+        "base": 0,
+        "method": "Estimated from 5 bar heights and 6 axis ticks"
+      },
+      "initialTicks": [
+        250,
+        200,
+        150,
+        100,
+        50
+      ],
+      "singleScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.002
+      },
+      "fullScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.002
+      }
+    },
+    {
+      "id": "chart-07",
+      "expected": [
+        5265,
+        6933,
+        6650,
+        5345
+      ],
+      "axis": {
+        "min": 0,
+        "max": 10000,
+        "step": 2000,
+        "unit": "",
+        "ticks": [
+          0,
+          2000,
+          4000,
+          6000,
+          8000,
+          10000
+        ]
+      },
+      "single": {
+        "numbers": [
+          5263,
+          6921,
+          6632,
+          5342
+        ],
+        "base": 0,
+        "method": "Estimated from 4 bar heights and 5 axis ticks"
+      },
+      "full": {
+        "numbers": [
+          5263,
+          6921,
+          6632,
+          5342
+        ],
+        "base": 0,
+        "method": "Estimated from 4 bar heights and 6 axis ticks"
+      },
+      "initialTicks": [
+        10000,
+        6000,
+        4000,
+        2000,
+        8000
+      ],
+      "singleScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0018
+      },
+      "fullScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0018
+      }
+    },
+    {
+      "id": "chart-08",
+      "expected": [
+        0.83,
+        0.41,
+        0.86,
+        0.41,
+        0.93,
+        0.48,
+        0.53
+      ],
+      "axis": {
+        "min": 0,
+        "max": 1,
+        "step": 0.2,
+        "unit": "",
+        "ticks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1
+        ]
+      },
+      "single": {
+        "numbers": [
+          0.8289,
+          0.4079,
+          0.8579,
+          0.4079,
+          0.9289,
+          0.4789,
+          0.5289
+        ],
+        "base": 0,
+        "method": "Estimated from 7 bar heights and 6 axis ticks"
+      },
+      "full": {
+        "numbers": [
+          0.8289,
+          0.4079,
+          0.8579,
+          0.4079,
+          0.9289,
+          0.4789,
+          0.5289
+        ],
+        "base": 0,
+        "method": "Estimated from 7 bar heights and 6 axis ticks"
+      },
+      "initialTicks": [
+        0.8,
+        0.6,
+        0.4,
+        0.2,
+        0,
+        1
+      ],
+      "singleScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0020999999999999908
+      },
+      "fullScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0020999999999999908
+      }
+    },
+    {
+      "id": "chart-09",
+      "expected": [
+        185,
+        120,
+        111,
+        86
+      ],
+      "axis": {
+        "min": 0,
+        "max": 200,
+        "step": 25,
+        "unit": "",
+        "ticks": [
+          0,
+          25,
+          50,
+          75,
+          100,
+          125,
+          150,
+          175,
+          200
+        ]
+      },
+      "single": {
+        "numbers": [
+          184.6,
+          119.9,
+          110.4,
+          85.71
+        ],
+        "base": 0,
+        "method": "Estimated from 4 bar heights and 8 axis ticks"
+      },
+      "full": {
+        "numbers": [
+          184.7,
+          120,
+          110.5,
+          85.79
+        ],
+        "base": 0,
+        "method": "Estimated from 4 bar heights and 9 axis ticks"
+      },
+      "initialTicks": [
+        200,
+        175,
+        150,
+        125,
+        100,
+        25,
+        75,
+        50
+      ],
+      "singleScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0029999999999999714
+      },
+      "fullScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0025
+      }
+    },
+    {
+      "id": "chart-10",
+      "expected": [
+        28.3,
+        10.4,
+        40.8,
+        18.3,
+        31.5,
+        6.7
+      ],
+      "axis": {
+        "min": 0,
+        "max": 60,
+        "step": 15,
+        "unit": "",
+        "ticks": [
+          0,
+          15,
+          30,
+          45,
+          60
+        ]
+      },
+      "single": {
+        "numbers": [
+          28.27,
+          10.27,
+          40.75,
+          18.16,
+          31.43,
+          6.634
+        ],
+        "base": 0,
+        "method": "Estimated from 6 bar heights and 4 axis ticks"
+      },
+      "full": {
+        "numbers": [
+          28.26,
+          10.26,
+          40.74,
+          18.16,
+          31.42,
+          6.632
+        ],
+        "base": 0,
+        "method": "Estimated from 6 bar heights and 4 axis ticks"
+      },
+      "initialTicks": [
+        60,
+        45,
+        30,
+        15
+      ],
+      "singleScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0023333333333333426
+      },
+      "fullScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0023333333333333426
+      }
+    },
+    {
+      "id": "chart-11",
+      "expected": [
+        167,
+        411,
+        122,
+        301,
+        300,
+        223,
+        71
+      ],
+      "axis": {
+        "min": 0,
+        "max": 500,
+        "step": 100,
+        "unit": "",
+        "ticks": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500
+        ]
+      },
+      "single": {
+        "numbers": [
+          165.8,
+          410.5,
+          121.1,
+          300,
+          300,
+          222.4,
+          71.05
+        ],
+        "base": 0,
+        "method": "Estimated from 7 bar heights and 5 axis ticks"
+      },
+      "full": {
+        "numbers": [
+          165.8,
+          410.5,
+          121.1,
+          300,
+          300,
+          222.4,
+          71.05
+        ],
+        "base": 0,
+        "method": "Estimated from 7 bar heights and 5 axis ticks"
+      },
+      "initialTicks": [
+        400,
+        200,
+        500,
+        300,
+        100
+      ],
+      "singleScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0023999999999999772
+      },
+      "fullScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0023999999999999772
+      }
+    },
+    {
+      "id": "chart-12",
+      "expected": [
+        8.8,
+        3.1,
+        7.6,
+        11.9,
+        2
+      ],
+      "axis": {
+        "min": 0,
+        "max": 20,
+        "step": 5,
+        "unit": "",
+        "ticks": [
+          0,
+          5,
+          10,
+          15,
+          20
+        ]
+      },
+      "single": {
+        "numbers": [
+          8.781,
+          3.05,
+          7.572,
+          11.88,
+          1.998
+        ],
+        "base": 0,
+        "method": "Estimated from 5 bar heights and 3 axis ticks"
+      },
+      "full": {
+        "numbers": [
+          8.789,
+          3.053,
+          7.579,
+          11.89,
+          2
+        ],
+        "base": 0,
+        "method": "Estimated from 5 bar heights and 4 axis ticks"
+      },
+      "initialTicks": [
+        20,
+        15,
+        10
+      ],
+      "singleScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0025000000000000135
+      },
+      "fullScore": {
+        "complete": true,
+        "withinTolerance": true,
+        "maxError": 0.0023500000000000075
+      }
+    }
+  ]
+}

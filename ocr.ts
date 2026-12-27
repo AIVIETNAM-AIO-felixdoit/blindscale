@@ -150,6 +150,7 @@ export async function scan(file: File, update: (s: string) => void) {
     let words: Word[] = nums
       .map((w) => ({ ...w, x: w.x / scale, y: w.y / scale }))
       .sort((a, b) => a.x - b.x);
+    const firstPass = words.slice();
     if (shape) {
       update("Reading axis labels");
       try {
@@ -182,7 +183,14 @@ export async function scan(file: File, update: (s: string) => void) {
           w.y > (shape?.foot ?? (canvas.height / scale) * 0.72),
       )
       .map((w) => w.n);
-    return { words, fit: calibrate(shape, words), shape, title, years };
+    return {
+      words,
+      firstPass,
+      fit: calibrate(shape, words),
+      shape,
+      title,
+      years,
+    };
   } finally {
     bitmap?.close();
     await worker.terminate();
